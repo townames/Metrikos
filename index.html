@@ -447,7 +447,16 @@
                 const tr = document.createElement('tr');
                 tr.className = 'parish-detail-row';
                 tr.append(makeCell(''));
-                tr.append(makeCell(item.place));
+                const placeCell = document.createElement('td');
+                if (item.parish === 'Puschdorf' && item.lithuanian === 'Puškaimis') {
+                  const mapLink = document.createElement('a');
+                  mapLink.href = 'https://qgiscloud.com/Townames/KL14/?l=Apskrities%20centras%2CParapijos%20centras%2CVietov%C4%97%2CMi%C5%A1kas%2CMikrotoponimas%2CPiliakalnis%2CJ%C5%ABros%20%C4%AFlanka%2CJ%C5%ABros%20kranto%20linija%2CE%C5%BEerai%2CE%C5%BEer%C5%B3%20pavadinimai%2CDidel%C4%97s%20up%C4%97s%2CUp%C4%97s%2CPalv%C4%97s%2CLietuvos%20siena%2CLenkijos%20siena%2Cktowns%20copy%20copy!%2Cupeskl_2!&bl=osm_hdm&t=KL14&e=2378378.166580609,7289000.055855701,2379378.166580609,7290000.055855701';
+                  mapLink.target = '_blank';
+                  mapLink.rel = 'noopener noreferrer';
+                  mapLink.textContent = item.place;
+                  placeCell.append(mapLink);
+                } else placeCell.textContent = item.place || '—';
+                tr.append(placeCell);
                 tr.append(makeCell(item.lithuanian));
                 const typeCell = document.createElement('td');
                 if (item.type) {
