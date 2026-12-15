@@ -472,8 +472,8 @@
                   link.href = item.url;
                   link.target = '_blank';
                   link.rel = 'noopener noreferrer';
-                  link.textContent = item.source || 'Atverti šaltinį';
-                  link.setAttribute('aria-label', (item.source || 'Atverti šaltinį') + ' (atsidaro naujame skirtuke)');
+                  link.textContent = item.source || item.url;
+                  link.setAttribute('aria-label', (item.source || item.url) + ' (atsidaro naujame skirtuke)');
                   sourceCell.append(link);
                 } else sourceCell.textContent = item.source || '—';
                 tr.append(sourceCell);
